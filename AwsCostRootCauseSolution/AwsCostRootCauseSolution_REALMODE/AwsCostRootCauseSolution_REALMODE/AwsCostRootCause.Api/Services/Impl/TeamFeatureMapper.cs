@@ -17,32 +17,7 @@ public class TeamFeatureMapper : ITeamFeatureMapper
     };
 
     private static readonly Dictionary<string, string> ResourcePatternToTeam = new(StringComparer.OrdinalIgnoreCase)
-    {
-        // CXone/NICE teams - extracted from actual AWS tags
-        { "storageservices", "Storage Services Team" },
-        { "storage-services", "Storage Services Team" },
-        { "integrations", "Integrations Team" },
-        { "digital-engagement", "Digital Engagement Team" },
-        { "digitalengagement", "Digital Engagement Team" },
-        { "de-", "Digital Engagement Team" },
-        { "cxone", "CXone Core Team" },
-        { "devopscore", "DevOps Core Team" },
-        { "devops", "DevOps Team" },
-        { "network", "Network Team" },
-        { "ose", "OSE Team" },
-        { "systems", "Systems Team" },
-        { "platform", "Platform Team" },
-        { "datalake", "Data Lake Team" },
-        { "data-lake", "Data Lake Team" },
-        { "analytics", "Analytics Team" },
-        { "recording", "Recording Team" },
-        { "engage", "Engage Team" },
-        { "dfo", "DFO Team" },
-        { "bot-builder", "Bot Builder Team" },
-        { "botbuilder", "Bot Builder Team" },
-        { "wfm", "WFM Team" },
-        { "cxcv", "CXCV Team" },
-        { "ml", "ML Team" },
+    {      
         { "security", "Security Team" },
         { "sre", "SRE Team" },
         { "ops", "Operations Team" }
@@ -50,100 +25,12 @@ public class TeamFeatureMapper : ITeamFeatureMapper
 
     private static readonly Dictionary<string, string> ResourcePatternToFeature = new(StringComparer.OrdinalIgnoreCase)
     {
-        // CXone Products & Services - from actual AWS environment
-        // ACD & Contact Center
-        { "acd", "ACD (Contact Center)" },
-        { "acd-integrations", "ACD Integrations" },
         
         // Authentication & Security
         { "auth", "Authentication" },
         { "login", "Authentication" },
         { "identity", "Identity Management" },
-        { "security", "Security" },
-        
-        // Analytics & Reporting
-        { "analytics", "Analytics" },
-        { "cxcv", "CXCV (Analytics)" },
-        { "reporting", "Reporting" },
-        { "interaction-analytics", "Interaction Analytics" },
-        { "interactionanalytics", "Interaction Analytics" },
-        { "metrics", "Metrics" },
-        { "monitoring", "Monitoring" },
-        { "logging", "Logging" },
-        { "tracking", "Tracking" },
-        
-        // Storage & Data
-        { "storage", "Storage Services" },
-        { "storageservices", "Storage Services" },
-        { "storage-services", "Storage Services" },
-        { "s3", "S3 Storage" },
-        { "datastore", "Datastore" },
-        { "datalake", "Data Lake" },
-        { "data-lake", "Data Lake" },
-        { "warehouse", "Data Warehouse" },
-        { "etl", "Data Pipeline" },
-        { "ingestion", "Data Ingestion" },
-        { "processing", "Data Processing" },
-        { "transformation", "Data Transformation" },
-        
-        // WFM & Bot Builder
-        { "wfm", "Workforce Management" },
-        { "bot-builder", "Bot Builder" },
-        { "botbuilder", "Bot Builder" },
-        { "bot", "Bot Service" },
-        
-        // Recording & Media
-        { "recording", "Recording" },
-        { "audio", "Audio Processing" },
-        { "audio-recorders", "Audio Recorders" },
-        { "media", "Media Processing" },
-        { "video", "Video Processing" },
-        { "image", "Image Processing" },
-        { "segment", "Segment Processing" },
-        { "mcr", "Media Call Recording" },
-        
-        // Integrations
-        { "integrations", "Integrations" },
-        { "integration", "Integration" },
-        { "connector", "Connector" },
-        { "wfm-connector", "WFM Connector" },
-        { "webhook", "Webhooks" },
-        { "sync", "Data Sync" },
-        
-        // Infrastructure
-        { "infrastructure", "Infrastructure" },
-        { "infra", "Infrastructure" },
-        { "vpc", "VPC" },
-        { "nat", "NAT Gateway" },
-        { "elb", "Load Balancer" },
-        { "eks", "EKS Cluster" },
-        { "shared-eks", "Shared EKS" },
-        { "msk", "MSK (Kafka)" },
-        { "shared-msk", "Shared MSK" },
-        { "opensearch", "OpenSearch" },
-        { "cloudwatch", "CloudWatch" },
-        { "fluentbit", "FluentBit" },
-        
-        // Communication & Engagement
-        { "notification", "Notifications" },
-        { "email", "Email Service" },
-        { "sms", "SMS Service" },
-        { "messaging", "Messaging" },
-        { "chat", "Chat" },
-        { "engage", "Engage" },
-        { "state-streams", "State Streams" },
-        
-        // API & Services
-        { "api", "API" },
-        { "lambda", "Lambda Functions" },
-        { "cxmo", "CXMO Framework" },
-        { "global-auth", "Global Authentication Service" },
-        { "autodiscovery", "Auto Discovery" },
-        { "fs-reliever", "FS Reliever" },
-        { "realtime-asr", "Real-Time ASR" },
-        
-        // DFO (Digital First Omnichannel)
-        { "dfo", "DFO" },
+        { "security", "Security" },      
         
         // General
         { "cdn", "Content Delivery" },
