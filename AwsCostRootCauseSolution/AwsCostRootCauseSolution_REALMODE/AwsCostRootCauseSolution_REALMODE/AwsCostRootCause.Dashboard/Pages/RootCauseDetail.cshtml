@@ -1,0 +1,511 @@
+@page "{id:int}"
+@model RootCauseDetailModel
+@{
+    ViewData["Title"] = "Root Cause Details";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 32px;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-section {
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        
+        h1 {
+            margin: 0 0 12px 0;
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .meta {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+        
+        .meta strong {
+            color: #374151;
+            font-weight: 600;
+        }
+        
+        .cost-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .info-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .field-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .field-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .pill {
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            color: #5b21b6;
+            display: inline-block;
+        }
+        
+        .ai-section {
+            margin-top: 32px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ai-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0284c7;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #374151;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .ai-box.recommendations {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left-color: #16a34a;
+        }
+        
+        .actions {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px solid #f3f4f6;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.5);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px -1px rgba(22, 163, 74, 0.6);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #667eea;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .btn-outline:hover {
+            background: #f9fafb;
+            border-color: #667eea;
+        }
+        
+        .status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: #d1fae5;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #065f46;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        a.back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        
+        a.back:hover {
+            color: #764ba2;
+        }
+        
+        .not-found {
+            text-align: center;
+            padding: 60px 24px;
+            color: #6b7280;
+        }
+        
+        @@media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+            
+            .container {
+                padding: 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        function confirmFix() {
+            return confirm("⚠️ This will create a remediation request for this cost spike.\n\nNote: This is a demo feature.\n\nContinue?");
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+    @if (Model.RootCause == null)
+    {
+        <div class="not-found">
+            <h2>❌ Root Cause Not Found</h2>
+            <p>The requested root cause analysis could not be found.</p>
+            <a class="back" asp-page="/Index">← Back to dashboard</a>
+        </div>
+    }
+    else
+    {
+        var rc = Model.RootCause;
+        
+        <div class="header-section">
+            <h1>🔍 @rc.Service Cost Spike Analysis</h1>
+            <div class="meta">
+                <div>
+                    <strong>Account:</strong> <span style="font-family: 'Courier New', monospace;">@rc.AccountId</span>
+                </div>
+                <div>
+                    <strong>Cost Evolution:</strong> 
+                    ₹@rc.BaselineCost.ToString("N2") → ₹@rc.CurrentCost.ToString("N2")
+                </div>
+                <div class="cost-badge">
+                    📈 Δ +₹@rc.Delta.ToString("N2") (@rc.PercentChange.ToString("P0") increase)
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="info-card">
+                <div class="field-label">🔎 Likely Cause</div>
+                <div class="field-value">
+                    @if (!string.IsNullOrEmpty(rc.LikelyCauseType))
+                    {
+                        <span class="pill">@rc.LikelyCauseType</span>
+                    }
+                    else 
+                    { 
+                        <span style="color: #9ca3af;">Unknown</span> 
+                    }
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="field-label">👥 Owning Team</div>
+                <div class="field-value">@(rc.LikelyOwnerTeam ?? "Unassigned")</div>
+            </div>
+            <div class="info-card">
+                <div class="field-label">🎯 Feature / Domain</div>
+                <div class="field-value">@(rc.LikelyFeature ?? "Not Mapped")</div>
+            </div>
+            <div class="info-card">
+                <div class="field-label">💸 Daily Waste</div>
+                <div class="field-value" style="color: #dc2626;">₹@rc.Delta.ToString("N0")</div>
+            </div>
+        </div>
+
+        @* Enhanced Resource Attribution Section *@
+        @if (!string.IsNullOrEmpty(rc.TopContributorResourceId))
+        {
+            <div class="ai-section" style="background: #fffbeb; border-left: 4px solid #f59e0b;">
+                <div class="section-title" style="color: #92400e;">
+                    <span>🎯</span>
+                    <span>Top Cost Contributor</span>
+                </div>
+                <div style="padding: 16px; background: white; border-radius: 8px; margin-top: 12px;">
+                    <div style="display: grid; gap: 12px;">
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Resource ID</div>
+                            <div style="font-family: 'Courier New', monospace; font-size: 13px; color: #111827;">@rc.TopContributorResourceId</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Resource Type</div>
+                            <div style="font-size: 14px; color: #111827; font-weight: 600;">@rc.TopContributorResourceType</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Cost Impact</div>
+                            <div style="font-size: 18px; color: #dc2626; font-weight: 700;">+₹@rc.TopContributorCostDelta.ToString("N0")</div>
+                            <div style="font-size: 12px; color: #6b7280; margin-top: 4px;">
+                                @{
+                                    var contributorPercent = rc.Delta > 0 ? (rc.TopContributorCostDelta / rc.Delta * 100) : 0;
+                                }
+                                (@contributorPercent.ToString("F1")% of total spike)
+                            </div>
+                        </div>
+                        @if (rc.TotalAffectedResources > 1)
+                        {
+                            <div style="background: #f9fafb; padding: 8px 12px; border-radius: 6px; font-size: 12px; color: #374151;">
+                                <strong>Note:</strong> @rc.TotalAffectedResources resources affected total. This is the largest contributor.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @* Usage Analysis Section *@
+        @if (rc.BaselineUsageQuantity.HasValue && rc.CurrentUsageQuantity.HasValue && !string.IsNullOrEmpty(rc.UsageUnit))
+        {
+            <div class="ai-section" style="background: #eff6ff; border-left: 4px solid #3b82f6;">
+                <div class="section-title" style="color: #1e40af;">
+                    <span>📊</span>
+                    <span>Usage Analysis</span>
+                </div>
+                <div style="padding: 16px; background: white; border-radius: 8px; margin-top: 12px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Baseline Usage</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #111827;">@rc.BaselineUsageQuantity.Value.ToString("N0")</div>
+                            <div style="font-size: 12px; color: #6b7280;">@rc.UsageUnit</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Current Usage</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #dc2626;">@rc.CurrentUsageQuantity.Value.ToString("N0")</div>
+                            <div style="font-size: 12px; color: #6b7280;">@rc.UsageUnit</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Change</div>
+                            @{
+                                var usageDelta = rc.CurrentUsageQuantity.Value - rc.BaselineUsageQuantity.Value;
+                                var usagePercent = rc.BaselineUsageQuantity.Value > 0 
+                                    ? (usageDelta / rc.BaselineUsageQuantity.Value * 100) 
+                                    : 0;
+                            }
+                            <div style="font-size: 20px; font-weight: 700; color: #dc2626;">+@usageDelta.ToString("N0")</div>
+                            <div style="font-size: 12px; color: #dc2626; font-weight: 600;">+@usagePercent.ToString("F1")%</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding: 12px; background: @(rc.IsUsageDriven ? "#fef3c7" : "#dbeafe"); border-radius: 6px;">
+                        <div style="font-weight: 600; color: #111827; margin-bottom: 4px;">
+                            @if (rc.IsUsageDriven)
+                            {
+                                <span>📈 Usage-Driven Spike</span>
+                            }
+                            else
+                            {
+                                <span>💵 Rate/Pricing-Driven Spike</span>
+                            }
+                        </div>
+                        <div style="font-size: 12px; color: #374151;">
+                            @if (rc.IsUsageDriven)
+                            {
+                                <text>The cost increase is primarily caused by increased usage (@usagePercent.ToString("F0")% more @rc.UsageUnit). Focus on optimizing resource utilization or scaling down.</text>
+                            }
+                            else
+                            {
+                                <text>The cost increase is NOT primarily usage-driven. Check for pricing/rate changes, tier escalations, or configuration changes affecting unit costs.</text>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @* Recurring Pattern Alert *@
+        @if (rc.IsRecurringAnomaly && !string.IsNullOrEmpty(rc.TrendPattern))
+        {
+            <div class="ai-section" style="background: #fee2e2; border-left: 4px solid #dc2626;">
+                <div class="section-title" style="color: #991b1b;">
+                    <span>⚠️</span>
+                    <span>Recurring Anomaly Detected</span>
+                </div>
+                <div style="padding: 16px; background: white; border-radius: 8px; margin-top: 12px;">
+                    <div style="font-size: 14px; color: #374151; margin-bottom: 12px;">
+                        <strong style="color: #dc2626;">This is not a one-time spike!</strong> Historical analysis shows a recurring pattern:
+                    </div>
+                    <div style="background: #fef2f2; padding: 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 13px; color: #991b1b;">
+                        Pattern: @rc.TrendPattern
+                    </div>
+                    <div style="margin-top: 12px; font-size: 12px; color: #6b7280;">
+                        <strong>Recommendation:</strong> Investigate the root cause for permanent resolution rather than temporary fixes. Consider automated scaling policies or scheduled resource management.
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="ai-section">
+            <div class="section-title">
+                <span>🤖</span>
+                <span>AI-Generated Summary</span>
+            </div>
+            <div class="ai-box">
+                @if (!string.IsNullOrWhiteSpace(rc.AiSummary))
+                {
+                    @rc.AiSummary
+                }
+                else
+                {
+                    <em>No AI summary available for this cost spike. Run the analysis again to generate insights.</em>
+                }
+            </div>
+        </div>
+
+        <div class="ai-section">
+            <div class="section-title">
+                <span>💡</span>
+                <span>Recommended Actions</span>
+            </div>
+            <div class="ai-box recommendations">
+                @if (!string.IsNullOrWhiteSpace(rc.AiRecommendations))
+                {
+                    @rc.AiRecommendations
+                }
+                else
+                {
+                    <em>No recommendations have been generated yet. The AI analysis is pending or incomplete.</em>
+                }
+            </div>
+        </div>
+
+        <div class="actions">
+            <form method="post" asp-page-handler="ApplyFix" onsubmit="return confirmFix();">
+                <button type="submit" class="btn btn-primary">
+                    <span>✅</span>
+                    <span>Apply Fix & Create Approval Request</span>
+                </button>
+            </form>
+
+            @{
+                var teamsUser = "bot@yourtenant.com";
+                var message = Uri.EscapeDataString($"🚨 Cost Spike Alert: {rc.Service} in account {rc.AccountId}\n\nΔ +₹{rc.Delta:N0} ({rc.PercentChange:P0})\nCause: {rc.LikelyCauseType ?? "Unknown"}\n\nReview needed for root cause ID {rc.Id}");
+                var teamsLink = $"https://teams.microsoft.com/l/chat/0/0?users={teamsUser}&message={message}";
+            }
+
+            <a href="@teamsLink" target="_blank">
+                <button type="button" class="btn btn-outline">
+                    <span>💬</span>
+                    <span>Discuss in Teams</span>
+                </button>
+            </a>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="status">
+                ✅ @Model.StatusMessage
+            </div>
+        }
+
+        <a class="back" asp-page="/Index">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+        </a>
+    }
+</div>
+
+</body>
+</html>

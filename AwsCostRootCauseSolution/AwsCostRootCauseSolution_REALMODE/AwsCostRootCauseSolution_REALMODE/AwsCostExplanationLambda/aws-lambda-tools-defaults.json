@@ -1,0 +1,18 @@
+{
+  "Information": [
+    "This file provides default values for the deployment wizard inside Visual Studio and the AWS Lambda commands added to the .NET Core CLI.",
+    "To learn more about the Lambda commands with the .NET Core CLI execute the following command at the command line in the project root directory.",
+    "dotnet lambda help",
+    "All the command line options for the Lambda command can be specified in this file."
+  ],
+  "profile": "default",
+  "region": "ap-south-1",
+  "configuration": "Release",
+  "function-runtime": "dotnet8",
+  "function-memory-size": 512,
+  "function-timeout": 60,
+  "function-handler": "AwsCostExplanationLambda::AwsCostExplanationLambda.Function::FunctionHandler",
+  "function-name": "AwsCostExplanationFunction",
+  "function-description": "AWS Bedrock-powered cost analysis explanation service",
+  "environment-variables": "BEDROCK_MODEL_ID=anthropic.claude-3-haiku-20240307-v1:0"
+}
